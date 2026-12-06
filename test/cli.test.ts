@@ -80,6 +80,24 @@ describe('CLI commands and exit codes', () => {
     expect((await cli(['scan', '--user-data-dir', path.join(fx.root, 'nowhere')], env)).code).toBe(1);
   });
 
+  it('option parse errors are localized (ko and en) and keep exit code 2', async () => {
+    const cases: Array<[string[], string, string]> = [
+      [['relink', '--to', '--lang', 'ko'], "'--to' 옵션에 값이 없습니다", "option '--to' needs a value"],
+      [['scan', '--bogus', '--lang', 'ko'], "알 수 없는 옵션 '--bogus'", "unknown option '--bogus'"],
+      [['scan', '--json=x', '--lang', 'ko'], "'--json' 옵션은 값을 받지 않습니다", "option '--json' does not take a value"],
+    ];
+    for (const [args, ko, en] of cases) {
+      const k = await cli(args, {});
+      expect(k.code).toBe(2);
+      expect(k.err).toContain(ko);
+      expect(k.err).not.toMatch(/Option|Unknown|Did you forget/);
+      const e = await cli([...args.slice(0, -2), '--lang', 'en'], {});
+      expect(e.code).toBe(2);
+      expect(e.err).toContain(en);
+      expect(e.err).not.toMatch(/Did you forget|ambiguous/);
+    }
+  });
+
   it('show lists sessions with turns and dates; --json is parseable', async () => {
     const fx = makeFixture();
     const env = { CHAT_RELINK_LANG: 'en' };

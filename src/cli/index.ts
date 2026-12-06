@@ -33,7 +33,7 @@ export interface Io {
   err: (text: string) => void;
 }
 
-const VERSION = '0.1.3';
+const VERSION = '0.1.4';
 
 
 /** Absolute path with symlinks resolved (macOS /tmp is /private/tmp); plain resolve when it does not exist. */
@@ -118,6 +118,20 @@ export async function run(
       },
     });
   }
+  /** Turn a parseArgs error into a translated sentence; unknown codes or unparsable messages fall back to the raw text. */
+  const parseErrorDetail = (e: unknown): string => {
+    const message = e instanceof Error ? e.message : String(e);
+    const code = (e as { code?: string } | null)?.code;
+    const name = /'(-{1,2}[^\s'=]+)/.exec(message)?.[1];
+    if (name === undefined) return message;
+    if (code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION') return m('error.unknownOption', { name });
+    if (code === 'ERR_PARSE_ARGS_INVALID_OPTION_VALUE') {
+      return /does not take an argument/.test(message)
+        ? m('error.optionTakesNoValue', { name })
+        : m('error.optionNeedsValue', { name });
+    }
+    return message;
+  };
   const usage = (detail: string): number => {
     io.err(m('error.usage', { detail }));
     return EXIT.usage;
@@ -126,7 +140,7 @@ export async function run(
   try {
     parsed = parse();
   } catch (e) {
-    return usage((e as Error).message);
+    return usage(parseErrorDetail(e));
   }
   const { values, positionals } = parsed;
   if (values.lang !== undefined && !isLang(values.lang)) return usage(m('error.badLang', { lang: values.lang }));
