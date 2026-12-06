@@ -7,7 +7,7 @@ Chat Relink finds the VS Code chat sessions that vanished after you renamed, mov
 ![Practice demo: scan, preview, dry run, running-VS-Code guard, relink, verify, undo](docs/images/01-demo.png)
 *`npm start` runs the whole flow on a synthetic practice fixture. Your own VS Code data is not read.*
 
-> **Honest status (v0.1.3).** All tests run against synthetic data and a mocked `vscode` API. The extension has **not** been run inside a real VS Code, and the CLI has only been run on macOS. See [Supported layouts & limits](#supported-layouts--limits) before pointing it at data you care about. The CLI never changes anything without `--apply`, and it backs up first.
+> **Honest status (v0.1.4).** All tests run against synthetic data and a mocked `vscode` API. The extension has **not** been run inside a real VS Code, and the CLI has only been run on macOS. See [Supported layouts & limits](#supported-layouts--limits) before pointing it at data you care about. The CLI never changes anything without `--apply`, and it backs up first.
 
 ## What it does
 
@@ -44,7 +44,7 @@ To try the extension, build a VSIX and install it (this step was packaged but **
 
 ```bash
 npm run package   # release step: downloads @vscode/vsce@4.1.1 with npx, needs network
-code --install-extension chat-relink-0.1.3.vsix
+code --install-extension chat-relink-0.1.4.vsix
 ```
 
 ## Quick start
@@ -129,7 +129,7 @@ I could not capture screenshots of the extension because no real VS Code was ava
 |---|---|
 | `chat-relink export --from <slot\|path> --out <dir>` | Writes one JSON per session for the official `Chat: Import Chat...`. Exported files can contain secrets that were pasted into chats, so treat them like the chats themselves. |
 | `chat-relink demo [--keep]` | The practice demo. `--keep` leaves the synthetic folder so you can try the other commands on it. |
-| `chat-relink --version` / `--help` | Prints `0.1.3` / the usage. |
+| `chat-relink --version` / `--help` | Prints `0.1.4` / the usage. |
 
 Exit codes: 0 ok, 1 failure, 2 usage, 3 VS Code is running, 4 verification failed (rolled back), 5 target slot not found.
 
