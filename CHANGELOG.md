@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [0.1.4] - 2026-12-06
+
+### Fixed
+- Option errors (missing value, unknown option, value given to a flag) are now translated; `--lang ko` no longer shows Node's English text after "사용법 오류:".
+
 ## [0.1.3] - 2026-11-23
 
 ### Changed
